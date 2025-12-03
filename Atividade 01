@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema Escolar</title>
+</head>
+<body>
+    <h2>Sistema de Cálculo de Notas</h2>
+
+    <p>Digite as 8 notas do ano:</p>
+
+    <div id="notas">
+        <input type="number" id="n1" placeholder="Nota 1"> <br>
+        <input type="number" id="n2" placeholder="Nota 2"> <br>
+        <input type="number" id="n3" placeholder="Nota 3"> <br>
+        <input type="number" id="n4" placeholder="Nota 4"> <br>
+        <input type="number" id="n5" placeholder="Nota 5"> <br>
+        <input type="number" id="n6" placeholder="Nota 6"> <br>
+        <input type="number" id="n7" placeholder="Nota 7"> <br>
+        <input type="number" id="n8" placeholder="Nota 8"> <br><br>
+    </div>
+
+    <button onclick="calcular()">Calcular</button>
+
+    <h3>Resultado:</h3>
+    <div id="resultado"></div>
+
+    <script>
+        function calcular() {
+            // Pegando todas as notas
+            const n = [];
+            for (let i = 1; i <= 8; i++) {
+                n.push(parseFloat(document.getElementById("n" + i).value));
+            }
+
+            // Cálculos
+            const b1 = (n[0] + n[1]) / 2;
+            const b2 = (n[2] + n[3]) / 2;
+            const s1 = (b1 + b2) / 2;
+
+            const b3 = (n[4] + n[5]) / 2;
+            const b4 = (n[6] + n[7]) / 2;
+            const s2 = (b3 + b4) / 2;
+
+            const mediaFinal = (s1 + s2) / 2;
+
+            // Mostrando resultados na tela
+            document.getElementById("resultado").innerHTML = `
+                <p>1º Bimestre: ${b1.toFixed(1)}</p>
+                <p>2º Bimestre: ${b2.toFixed(1)}</p>
+                <p>1º Semestre: ${s1.toFixed(1)}</p>
+                <p>3º Bimestre: ${b3.toFixed(1)}</p>
+                <p>4º Bimestre: ${b4.toFixed(1)}</p>
+                <p>2º Semestre: ${s2.toFixed(1)}</p>
+                <p><strong>Média Final: ${mediaFinal.toFixed(1)}</strong></p>
+            `;
+        }
+    </script>
+</body>
+</html>
